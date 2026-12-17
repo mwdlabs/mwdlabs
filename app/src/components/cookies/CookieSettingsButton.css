@@ -1,0 +1,32 @@
+.cc-fab {
+  position: fixed;
+  z-index: 1050;
+  left: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 18, 20, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ff6b66;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: gap 0.3s ease, border-color 0.3s ease;
+}
+.cc-fab__label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 600 0.82rem 'Inter', system-ui, sans-serif;
+  color: #eee;
+  transition: max-width 0.35s ease;
+}
+.cc-fab:hover, .cc-fab:focus-visible { gap: 0.5rem; border-color: rgba(255, 71, 66, 0.45); }
+.cc-fab:hover .cc-fab__label, .cc-fab:focus-visible .cc-fab__label { max-width: 160px; }
+[data-theme="light"] .cc-fab { background: rgba(255, 255, 255, 0.9); border-color: rgba(0, 0, 0, 0.1); }
+[data-theme="light"] .cc-fab__label { color: #222; }

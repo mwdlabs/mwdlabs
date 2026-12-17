@@ -2,11 +2,13 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useTheme } from '../../contexts/ThemeContext';
+import { useConsent } from '../../consent/ConsentContext';
 import { FaInstagram, FaFacebook, FaEnvelope, FaPhone } from 'react-icons/fa';
 import './Footer.css';
 
 const Footer = () => {
   const { t, language } = useTranslation();
+  const { openPreferences } = useConsent();
   const { theme } = useTheme();
   const location = useLocation();
 
@@ -115,10 +117,7 @@ const Footer = () => {
           </Link>
           <button
             className="footer-cookie-btn"
-            onClick={() => {
-              localStorage.removeItem('cookieConsent');
-              window.dispatchEvent(new Event('showCookieBanner'));
-            }}
+            onClick={openPreferences}
           >
             🍪 {isFr ? 'Préférences cookies' : 'Cookie preferences'}
           </button>

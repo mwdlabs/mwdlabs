@@ -132,13 +132,51 @@ export const en = {
     }
   },
 
-  // Cookie banner
+  // Cookie consent management
   cookies: {
-    title: "We use cookies",
-    description: "We use cookies to improve your experience, analyze traffic, and personalize content. By accepting, you consent to our use of cookies.",
-    learnMore: "Learn more",
-    accept: "Accept",
-    decline: "Decline"
+    title: "Your privacy, your choice",
+    description: "We use cookies that are essential for the site to work and, with your consent, preference, analytics and marketing cookies. You can accept all, reject all or choose category by category, and change your mind at any time.",
+    learnMore: "Privacy policy",
+    acceptAll: "Accept all",
+    rejectAll: "Reject all",
+    customize: "Customize",
+    save: "Save my choices",
+    close: "Close",
+    preferencesTitle: "Cookie preferences",
+    preferencesIntro: "Only enable what suits you. Necessary cookies cannot be turned off because the site would not work properly without them. Your choice is kept for 12 months.",
+    alwaysOn: "Always on",
+    showDetails: "See cookies",
+    hideDetails: "Hide",
+    columnName: "Name",
+    columnProvider: "Provider",
+    columnDuration: "Duration",
+    lastUpdated: "Last choice saved on",
+    settingsButton: "Manage cookies",
+    gate: {
+      title: "Third-party content blocked",
+      description: "This module is provided by {provider} and sets cookies. Enable preference cookies to display it.",
+      allow: "Enable and display",
+      manage: "Manage my choices",
+      fallback: "Or open in a new tab ↗"
+    },
+    categories: {
+      necessary: {
+        title: "Necessary",
+        description: "Required for the site to work: remembering your cookie choice, language and theme. No data is shared."
+      },
+      preferences: {
+        title: "Preferences and third-party services",
+        description: "Allow embedded services such as the Calendly booking calendar, which sets its own cookies."
+      },
+      analytics: {
+        title: "Analytics",
+        description: "Help us understand how the site is used (page views, duration, device) through Google Analytics, so we can improve it. Data is aggregated."
+      },
+      marketing: {
+        title: "Marketing",
+        description: "Used to measure the performance of our advertising campaigns (Google Ads) and show you relevant ads on other sites."
+      }
+    }
   },
 
   // Home page
@@ -217,6 +255,9 @@ export const en = {
       design: "Design"
     },
     viewAll: "View All Projects",
+    visitSite: "Visit website",
+    caseStudy: "Case study",
+    techStack: "Technologies",
     viewProject: "View Project",
     previousProject: "Previous Project",
     nextProject: "Next Project",

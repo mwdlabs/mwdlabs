@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   FaCode, FaPalette, FaMobileAlt, FaRobot, FaSearch, FaTools
@@ -13,6 +13,7 @@ import {
 } from 'react-icons/si';
 import FeaturedProjects from '../Components/FeaturedProjects';
 import { useTranslation } from '../../hooks/useTranslation';
+import CalendlyEmbed from '../../components/calendly/CalendlyEmbed';
 import './Home.css';
 
 const SERVICE_ICONS = {
@@ -39,16 +40,6 @@ const HERO_BARS = [35, 55, 40, 78, 52, 68, 88, 47];
 
 function Home() {
     const { t, language } = useTranslation();
-
-    useEffect(() => {
-        const script = document.createElement('script');
-        script.src = 'https://assets.calendly.com/assets/external/widget.js';
-        script.async = true;
-        document.body.appendChild(script);
-        return () => {
-            document.body.removeChild(script);
-        };
-    }, []);
 
     return (
         <>
@@ -429,11 +420,7 @@ function Home() {
                 </p>
             </div>
             <div className="home-calendly-widget-wrapper">
-                <div
-                    className="calendly-inline-widget"
-                    data-url="https://calendly.com/mwdlabs-contact/30min?primary_color=ff1a00"
-                    style={{ minWidth: '320px', height: '700px' }}
-                />
+                <CalendlyEmbed />
             </div>
         </div>
         </>
