@@ -132,13 +132,51 @@ export const fr = {
     }
   },
 
-  // Cookie banner
+  // Gestion du consentement cookies
   cookies: {
-    title: "Nous utilisons des cookies",
-    description: "Nous utilisons des cookies pour améliorer votre expérience, analyser le trafic et personnaliser le contenu. En acceptant, vous consentez à notre utilisation des cookies.",
-    learnMore: "En savoir plus",
-    accept: "Accepter",
-    decline: "Refuser"
+    title: "Votre vie privée, vos choix",
+    description: "Nous utilisons des cookies essentiels au fonctionnement du site et, avec votre accord, des cookies de préférences, de mesure d'audience et de marketing. Vous pouvez tout accepter, tout refuser ou choisir catégorie par catégorie, et changer d'avis à tout moment.",
+    learnMore: "Politique de confidentialité",
+    acceptAll: "Tout accepter",
+    rejectAll: "Tout refuser",
+    customize: "Personnaliser",
+    save: "Enregistrer mes choix",
+    close: "Fermer",
+    preferencesTitle: "Préférences de cookies",
+    preferencesIntro: "Activez uniquement ce qui vous convient. Les cookies nécessaires ne peuvent pas être désactivés car le site ne fonctionnerait pas correctement sans eux. Votre choix est conservé 12 mois.",
+    alwaysOn: "Toujours actif",
+    showDetails: "Voir les cookies",
+    hideDetails: "Masquer",
+    columnName: "Nom",
+    columnProvider: "Fournisseur",
+    columnDuration: "Durée",
+    lastUpdated: "Dernier choix enregistré le",
+    settingsButton: "Gérer les cookies",
+    gate: {
+      title: "Contenu tiers bloqué",
+      description: "Ce module est fourni par {provider} et dépose des cookies. Activez les cookies de préférences pour l'afficher.",
+      allow: "Activer et afficher",
+      manage: "Gérer mes choix",
+      fallback: "Ou ouvrir dans un nouvel onglet ↗"
+    },
+    categories: {
+      necessary: {
+        title: "Nécessaires",
+        description: "Indispensables au fonctionnement du site : mémorisation de votre choix de cookies, de la langue et du thème. Aucune donnée n'est partagée."
+      },
+      preferences: {
+        title: "Préférences et services tiers",
+        description: "Permettent d'afficher les services intégrés comme l'agenda de prise de rendez-vous Calendly, qui dépose ses propres cookies."
+      },
+      analytics: {
+        title: "Statistiques",
+        description: "Nous aident à comprendre comment le site est utilisé (pages vues, durée, appareil) grâce à Google Analytics, afin de l'améliorer. Les données sont agrégées."
+      },
+      marketing: {
+        title: "Marketing",
+        description: "Servent à mesurer l'efficacité de nos campagnes publicitaires (Google Ads) et à vous proposer des annonces pertinentes sur d'autres sites."
+      }
+    }
   },
 
   // Home page
@@ -217,6 +255,9 @@ export const fr = {
       design: "Design"
     },
     viewAll: "Voir Tous les Projets",
+    visitSite: "Visiter le site",
+    caseStudy: "Étude de cas",
+    techStack: "Technologies",
     viewProject: "Voir le Projet",
     previousProject: "Projet Précédent",
     nextProject: "Projet Suivant",

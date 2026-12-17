@@ -1,0 +1,26 @@
+.brand-mark { display: block; overflow: visible; }
+.brand-mark__node { transform-box: fill-box; transform-origin: center; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.brand-mark__diamond { transform-box: fill-box; transform-origin: center; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Survol : le losange pivote, les nœuds « pulsent » l'un après l'autre */
+a:hover > .brand-mark .brand-mark__diamond,
+a:hover .brand-logo .brand-mark__diamond,
+.brand-mark:hover .brand-mark__diamond { transform: rotate(90deg); }
+a:hover .brand-mark__node,
+.brand-mark:hover .brand-mark__node { animation: brandNodePulse 0.6s ease calc(var(--i) * 70ms) both; }
+
+/* Version animée (héros) : tracé du M + apparition des nœuds, comme le chargement */
+.brand-mark--animated .brand-mark__m { stroke-dasharray: 130; stroke-dashoffset: 130; animation: brandDraw 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards; }
+.brand-mark--animated .brand-mark__node { transform: scale(0); animation: brandPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.3s + var(--i) * 0.2s) forwards; }
+.brand-mark--animated .brand-mark__diamond { animation: brandSpin 18s linear 1.4s infinite; }
+
+@keyframes brandDraw { to { stroke-dashoffset: 0; } }
+@keyframes brandPop { to { transform: scale(1); } }
+@keyframes brandSpin { to { transform: rotate(360deg); } }
+@keyframes brandNodePulse { 50% { transform: scale(1.35); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark *, .brand-mark { animation: none !important; transition: none !important; }
+  .brand-mark--animated .brand-mark__m { stroke-dashoffset: 0; }
+  .brand-mark--animated .brand-mark__node { transform: none; }
+}

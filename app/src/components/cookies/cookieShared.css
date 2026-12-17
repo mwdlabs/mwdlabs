@@ -1,0 +1,42 @@
+/* Boutons et liens partagés par le bandeau, la fenêtre de préférences et le ConsentGate. */
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 12px;
+  font: 600 0.9rem/1 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.cc-btn:hover { transform: translateY(-1px); }
+.cc-btn:focus-visible { outline: 2px solid #ff4742; outline-offset: 3px; }
+.cc-btn--primary {
+  color: #fff;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #ff4742 0%, #dc2626 100%);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
+}
+.cc-btn--primary:hover { box-shadow: 0 10px 28px rgba(220, 38, 38, 0.5); }
+.cc-btn--ghost {
+  color: var(--text-primary, #eee);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+}
+.cc-btn--ghost:hover { border-color: rgba(255, 255, 255, 0.32); background: rgba(255, 255, 255, 0.1); }
+[data-theme="light"] .cc-btn--ghost {
+  color: #1a1a1a;
+  border-color: rgba(0, 0, 0, 0.14);
+  background: rgba(0, 0, 0, 0.03);
+}
+[data-theme="light"] .cc-btn--ghost:hover { border-color: rgba(0, 0, 0, 0.3); background: rgba(0, 0, 0, 0.06); }
+
+.cc-link {
+  color: #ff6b66;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cc-link:hover { color: #ff4742; }

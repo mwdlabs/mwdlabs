@@ -1,16 +1,18 @@
 import React from 'react';
 import { useTranslation } from '../../hooks/useTranslation';
+import { useConsent } from '../../consent/ConsentContext';
 import './PrivacyPolicy.css';
 
 function PrivacyPolicy() {
   const { language } = useTranslation();
   const isFr = language === 'fr';
+  const { openPreferences } = useConsent();
 
   return (
     <div className="privacy-container">
       <div className="page-header">
         <h1>{isFr ? 'Politique de Confidentialité' : 'Privacy Policy'}</h1>
-        <p>{isFr ? 'Dernière mise à jour : août 2026' : 'Last updated: August 2026'}</p>
+        <p>{isFr ? 'Dernière mise à jour : décembre 2026' : 'Last updated: December 2026'}</p>
       </div>
 
       <div className="privacy-content">
@@ -43,9 +45,21 @@ function PrivacyPolicy() {
           </ul>
           <p>
             {isFr
-              ? "Nous ne collectons aucune donnée automatiquement (cookies de tracking, analytics, etc.) à ce stade."
-              : "We do not automatically collect any data (tracking cookies, analytics, etc.) at this stage."}
+              ? "Avec votre accord seulement, des cookies de mesure d'audience (Google Analytics) et de services tiers (Calendly) peuvent aussi être utilisés. Voir la section « Cookies » ci-dessous."
+              : "Only with your consent, analytics cookies (Google Analytics) and third-party service cookies (Calendly) may also be used. See the “Cookies” section below."}
           </p>
+        </section>
+
+        <section className="privacy-section" id="cookies">
+          <h2>{isFr ? 'Cookies et traceurs' : 'Cookies and trackers'}</h2>
+          <p>
+            {isFr
+              ? "Aucun cookie non essentiel n'est déposé avant votre choix. Vous pouvez tout accepter, tout refuser ou choisir par catégorie (nécessaires, préférences et services tiers, statistiques, marketing). Votre choix est conservé 12 mois, puis redemandé. Google Analytics n'est chargé que si vous acceptez les statistiques ou le marketing (Google Consent Mode v2)."
+              : "No non-essential cookie is set before you choose. You can accept all, reject all or choose by category (necessary, preferences and third-party services, analytics, marketing). Your choice is kept for 12 months, then asked again. Google Analytics is only loaded if you accept analytics or marketing (Google Consent Mode v2)."}
+          </p>
+          <button type="button" className="btn btn-primary btn-sm" onClick={openPreferences}>
+            {isFr ? 'Gérer mes préférences de cookies' : 'Manage my cookie preferences'}
+          </button>
         </section>
 
         <section className="privacy-section">

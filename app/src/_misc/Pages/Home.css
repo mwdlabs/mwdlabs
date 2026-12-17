@@ -116,6 +116,12 @@ body {
 
 /* ─── Hero tags strip ────────────────────────────────────────────────── */
 .hero-tags-strip {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 var(--spacing-xl);
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
   width: 100%;
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
@@ -703,8 +709,16 @@ body {
 }
 
 .value-card-icon {
-  font-size: 1.4rem;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 1.1rem;
   line-height: 1;
+  color: #ff6b66;
+  background: linear-gradient(135deg, rgba(255, 71, 66, 0.18), rgba(255, 71, 66, 0.04));
+  border: 1px solid rgba(255, 71, 66, 0.28);
 }
 
 .value-card-tag {
