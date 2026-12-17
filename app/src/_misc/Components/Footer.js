@@ -1,15 +1,14 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from '../../hooks/useTranslation';
-import { useTheme } from '../../contexts/ThemeContext';
 import { useConsent } from '../../consent/ConsentContext';
 import { FaInstagram, FaFacebook, FaEnvelope, FaPhone } from 'react-icons/fa';
+import BrandLogo from '../../components/brand/BrandLogo';
 import './Footer.css';
 
 const Footer = () => {
   const { t, language } = useTranslation();
   const { openPreferences } = useConsent();
-  const { theme } = useTheme();
   const location = useLocation();
 
   const handleServiceClick = (e) => {
@@ -19,9 +18,6 @@ const Footer = () => {
     }
   };
 
-  const logoSrc = theme === 'light'
-    ? '/images/logo/mwd-labs-logo-transparent-clean.svg'
-    : '/images/logo/mwd-labs-logo-white-clean.svg';
 
   const isFr = language === 'fr';
 
@@ -46,7 +42,7 @@ const Footer = () => {
       {/* ── Brand block — full width centered ── */}
       <div className="footer-brand">
         <Link to="/">
-          <img src={logoSrc} alt="MWD Labs" className="footer-logo" />
+          <BrandLogo size={64} layout="stacked" className="footer-logo" />
         </Link>
         <p className="footer-tagline">{t('footer.about.description')}</p>
         <div className="footer-avail">

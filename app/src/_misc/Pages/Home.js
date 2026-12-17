@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  FaCode, FaPalette, FaMobileAlt, FaRobot, FaSearch, FaTools
+  FaCode, FaPalette, FaMobileAlt, FaRobot, FaSearch, FaTools,
+  FaBolt, FaPuzzlePiece, FaChartLine
 } from 'react-icons/fa';
 import {
   SiReact, SiNextdotjs, SiNodedotjs,
@@ -12,6 +13,7 @@ import {
   SiDocker, SiGithubactions,
 } from 'react-icons/si';
 import FeaturedProjects from '../Components/FeaturedProjects';
+import HeroSection from '../../components/hero/HeroSection';
 import { useTranslation } from '../../hooks/useTranslation';
 import CalendlyEmbed from '../../components/calendly/CalendlyEmbed';
 import './Home.css';
@@ -36,81 +38,23 @@ const heroTags = [
     { label: 'Automatisation IA', pill: false },
 ];
 
-const HERO_BARS = [35, 55, 40, 78, 52, 68, 88, 47];
-
 function Home() {
     const { t, language } = useTranslation();
 
     return (
         <>
         {/* ── Hero ── */}
-        <div className="home-section">
+        <HeroSection />
 
-            {/* Tags marquee — full width */}
-            <div className="hero-tags-strip" aria-hidden="true">
-                <div className="hero-tags-track">
-                    {[...heroTags, ...heroTags].map((tag, i) => (
-                        <span key={i} className={`hero-tag-item${tag.pill ? ' hero-tag-item--pill' : ''}`}>
-                            <span className="hero-tag-plus">✦</span>
-                            {tag.label}
-                        </span>
-                    ))}
-                </div>
-            </div>
-
-            {/* Split layout: text left / visual right */}
-            <div className="hero-split">
-                {/* Left — headline + CTA + social proof */}
-                <div className="hero-left">
-                    <div className="home-hero-content">
-                        <h1 className="hero-headline">
-                            {language === 'fr' ? (
-                                <>Votre idée mérite mieux qu'un <span className="hero-accent">template.</span></>
-                            ) : (
-                                <>Your idea deserves better than a <span className="hero-accent">template.</span></>
-                            )}
-                        </h1>
-                    </div>
-                    <Link to="/contact" className="hero-pill-cta" style={{ alignSelf: 'center' }}>
-                        {language === 'fr' ? 'Parler de mon projet' : 'Let\'s talk'}
-                        <span className="hero-pill-arrow">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <path d="M5 12h14M12 5l7 7-7 7"/>
-                            </svg>
-                        </span>
-                    </Link>
-                </div>
-
-                {/* Right — dashboard visual */}
-                <div className="hero-right" aria-hidden="true">
-                    <div className="hero-visual">
-                        <div className="hv-dashboard">
-                            <div className="hv-dash-tabs">
-                                <span>🎨</span>
-                                <span className="hv-tab-active">&lt;/&gt;</span>
-                                <span>🗄</span>
-                                <span>⚙</span>
-                            </div>
-                            <p className="hv-dash-quote">
-                                {language === 'fr'
-                                    ? 'On conçoit des sites web, apps et automatisations sur mesure — pour des entrepreneurs qui refusent de passer inaperçus.'
-                                    : 'We build custom websites, apps and automations — for entrepreneurs who refuse to blend in.'}
-                            </p>
-                            <div className="hv-dash-bars">
-                                {HERO_BARS.map((h, i) => (
-                                    <div key={i} className="hv-bar-col">
-                                        <div className="hv-bar" style={{ height: `${h}%` }} />
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="hv-dash-skels">
-                                <div className="hv-skel" style={{ width: '75%' }} />
-                                <div className="hv-skel" style={{ width: '55%' }} />
-                                <div className="hv-skel" style={{ width: '65%' }} />
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        {/* Bandeau de compétences défilant */}
+        <div className="hero-tags-strip" aria-hidden="true">
+            <div className="hero-tags-track">
+                {[...heroTags, ...heroTags].map((tag, i) => (
+                    <span key={i} className={`hero-tag-item${tag.pill ? ' hero-tag-item--pill' : ''}`}>
+                        <span className="hero-tag-plus">✦</span>
+                        {tag.label}
+                    </span>
+                ))}
             </div>
         </div>
 
@@ -137,25 +81,25 @@ function Home() {
             <div className="value-cards">
                 {[
                     {
-                        icon: '⚡',
+                        icon: <FaBolt />,
                         title: language === 'fr' ? 'Livraison rapide' : 'Fast delivery',
                         desc: language === 'fr' ? 'Sites lancés en 2 à 4 semaines, sans compromis sur la qualité.' : 'Sites launched in 2 to 4 weeks, no quality compromise.',
                         tag: '< 4 weeks'
                     },
                     {
-                        icon: '🧩',
+                        icon: <FaPuzzlePiece />,
                         title: language === 'fr' ? '100% sur mesure' : '100% custom',
                         desc: language === 'fr' ? 'Aucun template. Chaque projet est conçu de zéro pour vous.' : 'No templates. Every project built from scratch for you.',
                         tag: 'No-template'
                     },
                     {
-                        icon: '📈',
+                        icon: <FaChartLine />,
                         title: language === 'fr' ? 'SEO & Performance' : 'SEO & Performance',
                         desc: language === 'fr' ? 'Optimisé pour être trouvé sur Google dès le lancement.' : 'Optimized to rank on Google from day one.',
                         tag: 'Core Web Vitals'
                     },
                     {
-                        icon: '🤖',
+                        icon: <FaRobot />,
                         title: language === 'fr' ? 'IA & Automatisation' : 'AI & Automation',
                         desc: language === 'fr' ? 'Intégrations intelligentes pour automatiser vos tâches répétitives.' : 'Smart integrations to automate your repetitive tasks.',
                         tag: 'AI-powered'

@@ -30,3 +30,6 @@
 .cc-fab:hover .cc-fab__label, .cc-fab:focus-visible .cc-fab__label { max-width: 160px; }
 [data-theme="light"] .cc-fab { background: rgba(255, 255, 255, 0.9); border-color: rgba(0, 0, 0, 0.1); }
 [data-theme="light"] .cc-fab__label { color: #222; }
+@media (max-width: 600px) {
+  .cc-fab { left: 0.6rem; bottom: 0.6rem; height: 38px; padding: 0 9px; opacity: 0.85; }
+}

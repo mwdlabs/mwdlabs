@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-32 -32 64 64">
+  <title>MWD Labs</title>
+  <defs>
+    <linearGradient id="s" x1="0" y1="-18" x2="0" y2="18" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff7a75"/><stop offset="1" stop-color="#d42a27"/></linearGradient>
+    <linearGradient id="f" x1="-22" y1="-22" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff4742" stop-opacity=".22"/><stop offset="1" stop-color="#7a1515" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="e" x1="-22" y1="-22" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff6b66"/><stop offset="1" stop-color="#ff4742" stop-opacity=".25"/></linearGradient>
+  </defs>
+  <rect x="-22" y="-22" width="44" height="44" rx="7" transform="rotate(45)" fill="url(#f)" stroke="url(#e)" stroke-width="1.6"/>
+  <path d="M-15 17V-17L0 5L15-17V17" fill="none" stroke="url(#s)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="-15" cy="-17" r="4.3" fill="#ff4742"/><circle cx="-15" cy="-17" r="1.7" fill="#fff1f1"/>
+  <circle cx="0" cy="5" r="4.3" fill="#ff4742"/><circle cx="0" cy="5" r="1.7" fill="#fff1f1"/>
+  <circle cx="15" cy="-17" r="4.3" fill="#ff4742"/><circle cx="15" cy="-17" r="1.7" fill="#fff1f1"/>
+  <circle cx="-15" cy="17" r="4.3" fill="#a32d2d"/><circle cx="-15" cy="17" r="1.7" fill="#f6a3a3"/>
+  <circle cx="15" cy="17" r="4.3" fill="#a32d2d"/><circle cx="15" cy="17" r="1.7" fill="#f6a3a3"/>
+</svg>

@@ -1,0 +1,93 @@
+.horbit {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  max-width: 620px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+.horbit__glow {
+  position: absolute;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 71, 66, 0.35), transparent);
+  filter: blur(30px);
+  animation: horbitBreath 5s ease-in-out infinite;
+}
+.horbit__ring {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.horbit__ring--1 { width: 42%; border-color: rgba(255, 71, 66, 0.22); }
+.horbit__ring--2 { width: 68%; animation: horbitSpin 28s linear infinite; }
+.horbit__ring--3 { width: 94%; border-style: dashed; border-color: rgba(255, 255, 255, 0.06); animation: horbitSpin 46s linear infinite reverse; }
+.horbit__sat {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #ff4742;
+  box-shadow: 0 0 14px #ff4742, 0 0 30px rgba(255, 71, 66, 0.6);
+}
+.horbit__sat--slow { background: #fff; box-shadow: 0 0 12px rgba(255, 255, 255, 0.8); width: 5px; height: 5px; top: -3px; }
+.horbit__core { position: relative; z-index: 2; filter: drop-shadow(0 0 40px rgba(255, 71, 66, 0.45)); }
+
+.horbit__card { position: absolute; z-index: 3; width: 38%; }
+.horbit__card--1 { top: 4%; left: -2%; }
+.horbit__card--2 { top: 14%; right: -4%; width: 34%; }
+.horbit__card--3 { bottom: 2%; left: 18%; width: 40%; }
+.horbit__float {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #111;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 40px -10px var(--card-accent);
+  animation: horbitFloat 6s ease-in-out infinite;
+}
+.horbit__card--2 .horbit__float { animation-delay: -2s; animation-duration: 7s; }
+.horbit__card--3 .horbit__float { animation-delay: -4s; animation-duration: 6.5s; }
+.horbit__bar { display: flex; gap: 4px; padding: 6px 8px; background: #1d1e22; }
+.horbit__bar i { width: 6px; height: 6px; border-radius: 50%; background: #ff5f57; }
+.horbit__bar i:nth-child(2) { background: #febc2e; }
+.horbit__bar i:nth-child(3) { background: #28c840; }
+.horbit__float img { display: block; width: 100%; aspect-ratio: 16 / 9.5; object-fit: cover; object-position: top; }
+.horbit__label {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font: 700 0.68rem/1.2 'Inter', system-ui, sans-serif;
+  color: #fff;
+  background: rgba(10, 10, 12, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@keyframes horbitSpin { to { transform: rotate(360deg); } }
+@keyframes horbitFloat { 50% { transform: translateY(-12px); } }
+@keyframes horbitBreath { 50% { transform: scale(1.12); opacity: 0.75; } }
+
+[data-theme="light"] .horbit__ring { border-color: rgba(0, 0, 0, 0.08); }
+[data-theme="light"] .horbit__float { box-shadow: 0 24px 50px rgba(0, 0, 0, 0.18), 0 0 40px -10px var(--card-accent); }
+
+@media (max-width: 960px) {
+  .horbit { max-width: 380px; }
+  .horbit__card { width: 34%; }
+  .horbit__card--2 { width: 30%; }
+  .horbit__label { font-size: 0.58rem; padding: 0.2rem 0.45rem; left: 5px; bottom: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horbit *, .horbit { animation: none !important; }
+}
+.horbit__mark { width: clamp(120px, 31vw, 190px); height: auto; }

@@ -76,10 +76,7 @@
 }
 
 .logo-image {
-  width: 160px;
-  height: auto;
-  object-fit: contain;
-  display: block;
+  display: inline-flex;
 }
 
 /* ─── Nav menu (desktop) ─────────────────────────────────────────────── */
@@ -297,9 +294,7 @@
     padding: 0 var(--spacing-sm);
   }
 
-  .logo-image {
-    width: 120px;
-  }
+  .logo-image .brand-mark { width: 36px; height: 36px; }
 
   .menu-toggle {
     display: flex;
@@ -391,7 +386,7 @@
     text-align: center;
   }
 
-  .navbar-brand span {
+  .navbar-brand > span:not(.navbar-logo) {
     display: none;
   }
 }
@@ -418,9 +413,7 @@
     gap: 6px;
   }
 
-  .logo-image {
-    width: 100px;
-  }
+  .logo-image .brand-logo__mwd { font-size: 1.05rem; }
 
   .icon-btn {
     width: 30px;
