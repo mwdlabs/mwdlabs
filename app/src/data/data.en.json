@@ -1,6 +1,7 @@
 [
     {
         "id": 1,
+        "accentColor": "#3b6cf6",
         "title": "Boretudes",
         "image": "/images/projects/new-boretudes.png",
         "type": "Website",
@@ -12,6 +13,7 @@
     },
     {
         "id": 2,
+        "accentColor": "#c2417a",
         "title": "The Acts Ministry",
         "image": "/images/projects/theactministry.png",
         "type": "Website",
@@ -22,6 +24,7 @@
     },
     {
         "id": 3,
+        "accentColor": "#c9a24a",
         "title": "La Maison Dorée",
         "image": "/images/projects/maison-dorée.png",
         "type": "Website",
@@ -46,6 +49,7 @@
     },
     {
         "id": 4,
+        "accentColor": "#f59e0b",
         "title": "Assistance à l'arrivée",
         "image": "/images/projects/assistance-arrivee.png",
         "type": "Website",
@@ -70,6 +74,7 @@
     },
     {
         "id": 5,
+        "accentColor": "#1e88e5",
         "title": "Cyclo Action",
         "image": "/images/projects/cycloaction.png",
         "type": "Website",

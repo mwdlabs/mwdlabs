@@ -13,7 +13,10 @@ import ProjectDetails from './_misc/Components/ProjectDetails';
 import NavigationBar from './_misc/Components/NavigationBar';
 import Footer from './_misc/Components/Footer';
 import Cursor from './_misc/Components/Cursor';
-import CookieBanner from './_misc/Components/CookieBanner';
+import CookieBanner from './components/cookies/CookieBanner';
+import CookiePreferences from './components/cookies/CookiePreferences';
+import CookieSettingsButton from './components/cookies/CookieSettingsButton';
+import { ConsentProvider } from './consent/ConsentContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import AOS from 'aos';
@@ -47,6 +50,7 @@ function App() {
   return (
     <LanguageProvider>
       <ThemeProvider>
+      <ConsentProvider>
         <div className="App">
           <ScrollToTop />
           <Cursor />
@@ -77,7 +81,10 @@ function App() {
           
           <Footer />
           <CookieBanner />
+          <CookiePreferences />
+          <CookieSettingsButton />
         </div>
+      </ConsentProvider>
       </ThemeProvider>
     </LanguageProvider>
   );

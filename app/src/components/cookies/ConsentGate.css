@@ -1,0 +1,26 @@
+
+.cg {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  border-radius: 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  background:
+    radial-gradient(600px 240px at 50% 0%, rgba(255, 71, 66, 0.12), transparent 70%),
+    rgba(255, 255, 255, 0.02);
+}
+.cg__card { max-width: 440px; text-align: center; }
+.cg__lock {
+  display: inline-grid; place-items: center;
+  width: 56px; height: 56px; margin-bottom: 1rem;
+  border-radius: 18px;
+  color: #ff6b66;
+  background: rgba(255, 71, 66, 0.12);
+  border: 1px solid rgba(255, 71, 66, 0.28);
+}
+.cg__title { margin: 0 0 0.4rem; font-size: 1.15rem; font-weight: 800; color: var(--text-primary, #fff); }
+.cg__desc { margin: 0 0 1.2rem; font-size: 0.9rem; line-height: 1.6; color: rgba(238, 238, 238, 0.7); }
+.cg__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
+.cg__fallback { display: inline-block; margin-top: 1rem; font-size: 0.85rem; color: #ff6b66; }
+[data-theme="light"] .cg { border-color: rgba(0, 0, 0, 0.15); }
+[data-theme="light"] .cg__desc { color: #555; }

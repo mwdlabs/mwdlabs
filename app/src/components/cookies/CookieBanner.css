@@ -1,0 +1,72 @@
+
+.cb {
+  position: fixed;
+  z-index: 1100;
+  left: 50%;
+  bottom: 1.25rem;
+  width: min(960px, calc(100% - 2rem));
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.15rem 1.25rem;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(18, 18, 20, 0.82);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform: translateX(-50%);
+  animation: cbIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes cbIn {
+  from { opacity: 0; transform: translate(-50%, 24px) scale(0.98); }
+  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+.cb__glow {
+  position: absolute;
+  inset: -40% auto auto -10%;
+  width: 320px;
+  height: 220px;
+  background: radial-gradient(closest-side, rgba(255, 71, 66, 0.28), transparent);
+  pointer-events: none;
+}
+.cb__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  color: #ff6b66;
+  background: rgba(255, 71, 66, 0.12);
+  border: 1px solid rgba(255, 71, 66, 0.25);
+}
+.cb__text { position: relative; min-width: 0; }
+.cb__title { display: block; margin-bottom: 0.2rem; font-size: 1rem; color: var(--text-primary, #fff); }
+.cb__desc { margin: 0; font-size: 0.85rem; line-height: 1.5; color: rgba(238, 238, 238, 0.72); }
+.cb__actions { position: relative; display: flex; gap: 0.5rem; }
+
+[data-theme="light"] .cb {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.15);
+}
+[data-theme="light"] .cb__title { color: #111; }
+[data-theme="light"] .cb__desc { color: #555; }
+
+@media (max-width: 860px) {
+  .cb { grid-template-columns: auto 1fr; }
+  .cb__actions { grid-column: 1 / -1; }
+  .cb__actions .cc-btn { flex: 1; }
+}
+@media (max-width: 480px) {
+  .cb { bottom: 0.75rem; padding: 1rem; gap: 0.8rem; }
+  .cb__icon { display: none; }
+  .cb { grid-template-columns: 1fr; }
+  .cb__actions { flex-wrap: wrap; }
+  .cb__actions .cc-btn { flex: 1 1 45%; }
+  .cb__actions .cc-btn--primary { flex-basis: 100%; order: -1; }
+}
+@media (prefers-reduced-motion: reduce) { .cb { animation: none; } }

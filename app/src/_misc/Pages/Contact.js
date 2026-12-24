@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FaInstagram, FaFacebook, FaPaperPlane } from 'react-icons/fa';
 import { useTranslation } from '../../hooks/useTranslation';
+import CalendlyEmbed from '../../components/calendly/CalendlyEmbed';
 import './Contact.css';
 import { faEnvelope, faPhoneSquareAlt, faMapMarkerAlt } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -66,17 +67,6 @@ const sendEmail = async (e) => {
       return () => clearTimeout(timer);
     }
   }, [messageSent]);
-
-  // Chargement du script Calendly
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://assets.calendly.com/assets/external/widget.js';
-    script.async = true;
-    document.body.appendChild(script);
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
 
   return (
     <div className='contact-section'>
@@ -297,11 +287,7 @@ const sendEmail = async (e) => {
           <p className="calendly-subtitle">{t('contact.calendly.subtitle')}</p>
         </div>
         <div className="calendly-widget-wrapper">
-          <div
-            className="calendly-inline-widget"
-            data-url="https://calendly.com/mwdlabs-contact/30min?primary_color=ff1a00"
-            style={{ minWidth: '320px', height: '700px' }}
-          />
+          <CalendlyEmbed />
         </div>
       </div>
     </div>

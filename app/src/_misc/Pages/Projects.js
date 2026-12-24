@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import ProjectShowcaseRow from '../../components/showcase/ProjectShowcaseRow';
 import './Projects.css';
 import frData from '../../data/data.json';
 import enData from '../../data/data.en.json';
@@ -115,100 +116,18 @@ function Projects() {
                 </div>
             )}
 
-            {/* ── Grid ── */}
-            <div className="projects-grid">
-                {filteredProjects.map((project, idx) => {
-                    const featured = project.featured || isWebsite(project);
-                    const isHero = filter === 'all' && idx === 0 && featured;
-                    const goesExternal = isWebsite(project) && project.link;
-                    const cardClass = `project-card${featured ? ' featured' : ''}${isHero ? ' hero-project' : ''}`;
-                    const sharedProps = {
-                        key: project.id,
-                        className: cardClass,
-                        'data-aos': 'fade-up',
-                        'data-aos-delay': idx < 6 ? idx * 60 : 0,
-                    };
-                    const cardBody = (
-                        <>
-                            {/* Background image */}
-                            <img
-                                src={project.image}
-                                alt={project.title}
-                                className={`project-bg-img${project.type.includes('Mobile') ? ' mobile' : ''}`}
-                                loading="lazy"
-                            />
-
-                            {/* Gradient */}
-                            <div className="card-gradient" />
-
-                            {/* Watermark number */}
-                            <span className="card-watermark" aria-hidden="true">
-                                {String(idx + 1).padStart(2, '0')}
-                            </span>
-
-                            {/* Top row: badges + number */}
-                            <div className="card-top">
-                                <div className="project-badges">
-                                    <span className="project-type-badge">
-                                        {getTranslatedType(project.type)}
-                                    </span>
-                                    {project.link && (
-                                        <span className="live-badge">
-                                            <span className="live-dot" />
-                                            Live
-                                        </span>
-                                    )}
-                                </div>
-                                <span className="project-number">
-                                    {String(idx + 1).padStart(2, '0')}
-                                </span>
-                            </div>
-
-                            {/* Slide-up content */}
-                            <div className="project-content">
-                                <h3 className="project-title">{project.title}</h3>
-                                <p className="project-description">{project.shortDescription}</p>
-
-                                <div className="project-actions">
-                                    <span className="action-view">
-                                        {t('projects.viewProject')}
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                                        </svg>
-                                    </span>
-                                    {!goesExternal && project.link && (
-                                        <a
-                                            href={project.link}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="action-live"
-                                            onClick={e => e.stopPropagation()}
-                                        >
-                                            Live ↗
-                                        </a>
-                                    )}
-                                </div>
-                            </div>
-                        </>
-                    );
-                    return goesExternal ? (
-                        <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            {...sharedProps}
-                        >
-                            {cardBody}
-                        </a>
-                    ) : (
-                        <Link
-                            to={`/project/${project.id}`}
-                            {...sharedProps}
-                        >
-                            {cardBody}
-                        </Link>
-                    );
-                })}
+            {/* ── Showcase : chaque réalisation dans un laptop ── */}
+            <div className="projects-showcase">
+                {filteredProjects.map((project, idx) => (
+                    <ProjectShowcaseRow
+                        key={project.id}
+                        project={project}
+                        index={idx}
+                        total={filteredProjects.length}
+                        typeLabel={getTranslatedType(project.type)}
+                        reversed={idx % 2 === 1}
+                    />
+                ))}
             </div>
 
             {filteredProjects.length === 0 && (

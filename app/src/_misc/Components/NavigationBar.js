@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import BrandLogo from '../../components/brand/BrandLogo';
 import './NavigationBar.css';
 import { useTranslation } from '../../hooks/useTranslation';
 import LanguageToggle from '../../components/LanguageToggle';
@@ -13,10 +14,6 @@ const NavigationBar = () => {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
 
-  // Use clean logos in dark mode, transparent clean logo in light mode
-  const logoSrc = theme === 'light' 
-    ? '/images/logo/mwd-labs-logo-transparent-clean.svg'
-    : '/images/logo/mwd-labs-logo-white-clean.svg';
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const closeMenu = () => setIsMenuOpen(false);
@@ -51,7 +48,7 @@ const NavigationBar = () => {
         {/* Brand */}
         <Link to="/" className="navbar-brand" onClick={closeMenu}>
           <div className="navbar-logo">
-            <img src={logoSrc} alt="MWD Labs" className="logo-image" />
+            <BrandLogo size={42} className="logo-image" />
           </div>
         </Link>
 

@@ -1,26 +1,16 @@
-<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-<!-- Main mark centered -->
-<g transform="translate(32,30)">
-
-<!-- Inner diamond -->
-<rect x="-22" y="-22" width="44" height="44" rx="2" transform="rotate(45)" fill="#E24B4A" fill-opacity=".08" stroke="#E24B4A" stroke-width="0.6" opacity=".35"/>
-
-<!-- Neural M pathways -->
-<line x1="-16" y1="18" x2="-16" y2="-18" stroke="#E24B4A" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="-16" y1="-18" x2="0" y2="6" stroke="#E24B4A" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="0" y1="6" x2="16" y2="-18" stroke="#E24B4A" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="16" y1="-18" x2="16" y2="18" stroke="#E24B4A" stroke-width="2.5" stroke-linecap="round"/>
-
-<!-- Primary nodes -->
-<circle cx="-16" cy="-18" r="3.5" fill="#E24B4A"/>
-<circle cx="-16" cy="-18" r="1.5" fill="#FCEBEB"/>
-<circle cx="0" cy="6" r="3.5" fill="#E24B4A"/>
-<circle cx="0" cy="6" r="1.5" fill="#FCEBEB"/>
-<circle cx="16" cy="-18" r="3.5" fill="#E24B4A"/>
-<circle cx="16" cy="-18" r="1.5" fill="#FCEBEB"/>
-<circle cx="-16" cy="18" r="3.5" fill="#A32D2D"/>
-<circle cx="-16" cy="18" r="1.5" fill="#F09595"/>
-<circle cx="16" cy="18" r="3.5" fill="#A32D2D"/>
-<circle cx="16" cy="18" r="1.5" fill="#F09595"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-32 -32 64 64">
+  <rect x="-32" y="-32" width="64" height="64" rx="14" fill="#0d0d10"/>
+  <title>MWD Labs</title>
+  <defs>
+    <linearGradient id="s" x1="0" y1="-18" x2="0" y2="18" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff7a75"/><stop offset="1" stop-color="#d42a27"/></linearGradient>
+    <linearGradient id="f" x1="-22" y1="-22" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff4742" stop-opacity=".22"/><stop offset="1" stop-color="#7a1515" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="e" x1="-22" y1="-22" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff6b66"/><stop offset="1" stop-color="#ff4742" stop-opacity=".25"/></linearGradient>
+  </defs>
+  <rect x="-22" y="-22" width="44" height="44" rx="7" transform="rotate(45)" fill="url(#f)" stroke="url(#e)" stroke-width="1.6"/>
+  <path d="M-15 17V-17L0 5L15-17V17" fill="none" stroke="url(#s)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="-15" cy="-17" r="4.3" fill="#ff4742"/><circle cx="-15" cy="-17" r="1.7" fill="#fff1f1"/>
+  <circle cx="0" cy="5" r="4.3" fill="#ff4742"/><circle cx="0" cy="5" r="1.7" fill="#fff1f1"/>
+  <circle cx="15" cy="-17" r="4.3" fill="#ff4742"/><circle cx="15" cy="-17" r="1.7" fill="#fff1f1"/>
+  <circle cx="-15" cy="17" r="4.3" fill="#a32d2d"/><circle cx="-15" cy="17" r="1.7" fill="#f6a3a3"/>
+  <circle cx="15" cy="17" r="4.3" fill="#a32d2d"/><circle cx="15" cy="17" r="1.7" fill="#f6a3a3"/>
 </svg>

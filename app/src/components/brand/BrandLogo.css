@@ -1,0 +1,18 @@
+.brand-logo { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--text-primary, #fff); line-height: 1; }
+.brand-logo--stacked { flex-direction: column; gap: 0.6rem; }
+.brand-logo__word { display: flex; flex-direction: column; gap: 0.28rem; }
+.brand-logo--stacked .brand-logo__word { align-items: center; }
+.brand-logo__mwd {
+  font: 900 1.28rem/1 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  background: linear-gradient(180deg, #ffffff 0%, #d9d9de 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.brand-logo__labs {
+  font: 700 0.58rem/1 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.62em;
+  color: #ff4742;
+}
+[data-theme="light"] .brand-logo__mwd { background: linear-gradient(180deg, #151515 0%, #3a3a3a 100%); -webkit-background-clip: text; background-clip: text; }
